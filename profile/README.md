@@ -54,7 +54,7 @@ _No archived repositories._ <!-- org-index:end -->
 
 ## How to use it
 
-Use a reusable module with a Git source pinned to `v0` :
+Use a reusable module with a Git source pinned to `v0`:
 
 | Example | Source |
 | --- | --- |
