@@ -3,11 +3,9 @@
 **Plan twice, apply once.** Reusable OpenTofu and Terraform modules, with
 `tf-*` stacks.
 
-<p align="center">
-  <a href="https://docs.jacobpevans.com"><img src="https://img.shields.io/badge/docs-docs.jacobpevans.com-4FB3A9?style=flat-square" alt="Documentation" /></a>
-  <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/license-Apache--2.0-2F7E78?style=flat-square" alt="Apache-2.0" /></a>
-  <a href="https://www.conventionalcommits.org"><img src="https://img.shields.io/badge/commits-Conventional-E06B4A?style=flat-square" alt="Conventional Commits" /></a>
-</p>
+[![Documentation](https://img.shields.io/badge/docs-docs.jacobpevans.com-4FB3A9?style=flat-square)](https://docs.jacobpevans.com)
+[![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-2F7E78?style=flat-square)](https://www.apache.org/licenses/LICENSE-2.0)
+[![Conventional Commits](https://img.shields.io/badge/commits-Conventional-E06B4A?style=flat-square)](https://www.conventionalcommits.org)
 
 ## What lives here
 
@@ -29,24 +27,23 @@ off.)
 
 ### Other
 
-| Repository | Description |
-| --- | --- |
-| [tf-aws-infra](https://github.com/jpe-opentofu/tf-aws-infra) | OpenTofu AWS support resources (S3, Route 53, IAM) |
-| [tf-proxmox-ai](https://github.com/jpe-opentofu/tf-proxmox-ai) | OpenTofu state unit: AI-tier Proxmox guests |
-| [tf-proxmox-infrastructure](https://github.com/jpe-opentofu/tf-proxmox-infrastructure) | OpenTofu state unit: infrastructure-tier Proxmox guests |
-| [tf-proxmox-logging](https://github.com/jpe-opentofu/tf-proxmox-logging) | OpenTofu state unit: logging-tier Proxmox guests |
-| [tf-proxmox-media](https://github.com/jpe-opentofu/tf-proxmox-media) | OpenTofu state unit: media-tier Proxmox guests |
-| [tf-proxmox-modules](https://github.com/jpe-opentofu/tf-proxmox-modules) | OpenTofu modules for the Proxmox state units (policy wrappers over bpg/proxmox) |
-| [tf-servarr](https://github.com/jpe-opentofu/tf-servarr) | OpenTofu configuration for the servarr apps (devopsarr providers) |
-| [tofu-aws-static-website](https://github.com/jpe-opentofu/tofu-aws-static-website) | Terraform module automating secure static website deployment on AWS via CloudFront, S3, ACM, Route53. Supports basic sites, SPAs with 404-to-index routing, domain redirects. Enforces AWS security (AES256 encryption, TLS 1.2+, versioning, logging). Includes LocalStack integration for local testing and Terratest integration tests. |
-| [tofu-static-website](https://github.com/jpe-opentofu/tofu-static-website) | Terraform IaC deploying a static website to AWS. Provisions S3 (hosting), CloudFront (CDN), Route 53 (DNS), ACM SSL/TLS certificates for HTTPS security. Encrypted S3 backend state management. Uses community Terraform modules. |
+- [tf-aws-infra](https://github.com/jpe-opentofu/tf-aws-infra): OpenTofu AWS support resources (S3, Route 53, IAM)
+- [tf-proxmox-ai](https://github.com/jpe-opentofu/tf-proxmox-ai): OpenTofu state unit: AI-tier Proxmox guests
+- [tf-proxmox-infrastructure](https://github.com/jpe-opentofu/tf-proxmox-infrastructure): OpenTofu state unit: infrastructure-tier Proxmox guests
+- [tf-proxmox-logging](https://github.com/jpe-opentofu/tf-proxmox-logging): OpenTofu state unit: logging-tier Proxmox guests
+- [tf-proxmox-media](https://github.com/jpe-opentofu/tf-proxmox-media): OpenTofu state unit: media-tier Proxmox guests
+- [tf-proxmox-modules](https://github.com/jpe-opentofu/tf-proxmox-modules): OpenTofu modules for the Proxmox state units (policy wrappers over bpg/proxmox)
+- [tf-servarr](https://github.com/jpe-opentofu/tf-servarr): OpenTofu configuration for the servarr apps (devopsarr providers)
+- [tofu-aws-static-website](https://github.com/jpe-opentofu/tofu-aws-static-website): Terraform module automating secure static website deployment on AWS via
+  CloudFront, S3, ACM, Route53. Supports basic sites, SPAs with 404-to-index routing, domain redirects. Enforces AWS security (AES256 encryption, TLS 1.2+,
+  versioning, logging). Includes LocalStack integration for local testing and Terratest integration tests.
+- [tofu-static-website](https://github.com/jpe-opentofu/tofu-static-website): Terraform IaC deploying a static website to AWS. Provisions S3 (hosting),
+  CloudFront (CDN), Route 53 (DNS), ACM SSL/TLS certificates for HTTPS security. Encrypted S3 backend state management. Uses community Terraform modules.
 
 ### profile
 
-| Repository | Description |
-| --- | --- |
-| [.agents](https://github.com/jpe-opentofu/.agents) | Agent skills and plugins for OpenTofu infrastructure projects. |
-| [.github](https://github.com/jpe-opentofu/.github) | Organization profile and community defaults for OpenTofu infrastructure projects. |
+- [.agents](https://github.com/jpe-opentofu/.agents): Agent skills and plugins for OpenTofu infrastructure projects.
+- [.github](https://github.com/jpe-opentofu/.github): Organization profile and community defaults for OpenTofu infrastructure projects.
 
 ## Archived repositories (0)
 
@@ -54,7 +51,7 @@ _No archived repositories._ <!-- org-index:end -->
 
 ## How to use it
 
-Use a reusable module with a Git source pinned to `v0`:
+Use a reusable module with a Git source pinned to `v0` :
 
 | Example | Source |
 | --- | --- |
