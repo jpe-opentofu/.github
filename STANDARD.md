@@ -1,8 +1,11 @@
 # jpe-opentofu State Unit Standard
 
-> **AI agents:** This document records organization decisions so repositories do not
-> re-decide state, module, CI, and release policy. Changing it changes the contract
-> for every state unit. Do not edit it casually; propose changes in a reviewed PR
+> **AI agents:** This document records organization
+decisions so repositories do not
+> re-decide state, module, CI, and release policy. Changing it
+changes the contract
+> for every state unit. Do not edit it casually; propose changes
+in a reviewed PR
 > and proceed only with the operator's agreement.
 
 This standard applies to state-unit repositories and internal modules in
@@ -69,7 +72,8 @@ or apply. Plans and applies run in Terrakube and require its approval.
 
 ## Releases
 
-- Use trunk-based development with `main` as the default branch and squash merges.
+- Use trunk-based development with `main` as the default branch
+  and squash merges.
 - Use conventional commits and release-please on `main`.
 - Agents must not create or select a major release. A major release requires
   the operator's decision.
@@ -99,21 +103,36 @@ or apply. Plans and applies run in Terrakube and require its approval.
 
 ## Sources
 
-- [Terraform cloud block and environment variables](https://developer.hashicorp.com/terraform/language/block/terraform)
-- [OpenTofu cloud settings](https://opentofu.org/docs/v1.8/language/settings/tf-cloud/)
-- [Terraform standard module structure](https://developer.hashicorp.com/terraform/language/modules/develop/structure)
-- [Terraform module source and `ref`](https://developer.hashicorp.com/terraform/language/modules/configuration)
-- [Terraform test language](https://developer.hashicorp.com/terraform/language/tests)
-- [Terraform test mocks and overrides](https://developer.hashicorp.com/terraform/language/tests/mocking)
+- [Terraform cloud block and environment
+  variables](https://developer.hashicorp.com/terraform/language/block/terraform)
+- [OpenTofu
+  cloud settings](https://opentofu.org/docs/v1.8/language/settings/tf-cloud/)
+- [Terraform standard module
+  structure](https://developer.hashicorp.com/terraform/language/modules/develop/structure)
+- [Terraform module source and
+  `ref`](https://developer.hashicorp.com/terraform/language/modules/configuration)
+- [Terraform test
+  language](https://developer.hashicorp.com/terraform/language/tests)
+- [Terraform test mocks and
+  overrides](https://developer.hashicorp.com/terraform/language/tests/mocking)
 - [OpenTofu test command](https://opentofu.org/docs/cli/commands/test/)
-- [OpenTofu 1.8 test mocking notes](https://opentofu.org/docs/v1.8/intro/whats-new/)
+- [OpenTofu 1.8 test
+  mocking notes](https://opentofu.org/docs/v1.8/intro/whats-new/)
 - [OpenTofu files and directories](https://opentofu.org/docs/language/files/)
-- [Terraform moved blocks](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring)
-- [Terraform declarative import](https://developer.hashicorp.com/terraform/tutorials/state/state-import)
-- [Terraform removed block behavior](https://developer.hashicorp.com/terraform/language/modules/configuration)
-- [OpenTofu removed block syntax](https://opentofu.org/docs/v1.10/language/resources/syntax/)
-- [Terraform provider lock command](https://developer.hashicorp.com/terraform/cli/commands/providers/lock)
-- [Terraform dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock)
+- [Terraform moved
+  blocks](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring)
+- [Terraform declarative
+  import](https://developer.hashicorp.com/terraform/tutorials/state/state-import)
+- [Terraform removed block
+  behavior](https://developer.hashicorp.com/terraform/language/modules/configuration)
+- [OpenTofu removed block
+  syntax](https://opentofu.org/docs/v1.10/language/resources/syntax/)
+- [Terraform provider lock
+  command](https://developer.hashicorp.com/terraform/cli/commands/providers/lock)
+- [Terraform dependency lock
+  file](https://developer.hashicorp.com/terraform/language/files/dependency-lock)
 - [Terrakube overview](https://terrakube.io/)
-- [release-please release types](https://github.com/googleapis/release-please-action)
-- [Shared workflow design PR #384](https://github.com/JacobPEvans/.github/pull/384)
+- [release-please
+  release types](https://github.com/googleapis/release-please-action)
+- [Shared workflow design
+  PR #384](https://github.com/JacobPEvans/.github/pull/384)
