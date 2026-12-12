@@ -43,10 +43,10 @@ tag when you need the same bytes forever.
 
 ## Contributing
 
-Issues and pull requests are welcome. Use
+Pull requests are welcome. Use
 [Conventional Commits](https://www.conventionalcommits.org), sign your
-commits, and let CI finish before asking for review: every pull request is
-linted, tested and reviewed by more than one model before a human signs off.
+commits, and let CI finish before asking for review; more than one model reviews each pull
+request before a human signs off.
 Found a security problem? Follow
 [`SECURITY.md`](https://github.com/JacobPEvans/.github/blob/main/SECURITY.md)
 instead of opening an issue.
