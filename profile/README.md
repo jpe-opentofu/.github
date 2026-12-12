@@ -9,9 +9,8 @@
 
 ## What lives here
 
-- Reusable modules:
-[`modules`](https://github.com/jpe-opentofu/tf-proxmox-modules) and
-[`website module`](https://github.com/jpe-opentofu/tofu-aws-static-website).
+- Reusable modules, one repository each, named `terraform-<provider>-<name>`, such as the
+  [`website module`](https://github.com/jpe-opentofu/tofu-aws-static-website).
 
 - Stack configurations:
   [`infrastructure`](https://github.com/jpe-opentofu/tf-proxmox-infrastructure),
