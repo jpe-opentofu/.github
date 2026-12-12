@@ -9,8 +9,9 @@
 
 ## What lives here
 
-- Reusable modules, one repository each, named `terraform-<provider>-<name>`, such as the
-  [`website module`](https://github.com/jpe-opentofu/tofu-aws-static-website).
+- Reusable modules, one repository each, named `terraform-<provider>-<name>`,
+  such as [`terraform-proxmox-pool`](https://github.com/jpe-opentofu/terraform-proxmox-pool)
+  and [`terraform-github-enterprise-runner-groups`](https://github.com/jpe-opentofu/terraform-github-enterprise-runner-groups).
 
 - Stack configurations:
   [`infrastructure`](https://github.com/jpe-opentofu/tf-proxmox-infrastructure),
@@ -27,16 +28,18 @@ _The repository list is generated weekly from each repository's description and 
 
 ## How to use it
 
-Use a reusable module with a Git source pinned to `v0` :
+Use a reusable module with a Git source pinned to its moving major tag:
 
-| Example | Source |
-| --- | --- |
-| Module source | `source = "git::https://github.com/jpe-opentofu/terraform-<provider>-<name>.git?ref=v0"` |
+```hcl
+module "pool" {
+  source = "git::https://github.com/jpe-opentofu/terraform-proxmox-pool.git?ref=v0"
+}
+```
 
 Modules work with both OpenTofu and Terraform. Use `tf-*` repositories for
 stacks.
 
-Every repository releases with
+Modules release with
 [release-please](https://github.com/googleapis/release-please). Pin the moving
 major tag `v0` to get fixes and features as they land; pin an exact `vX.Y.Z`
 tag when you need the same bytes forever.
