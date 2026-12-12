@@ -1,0 +1,289 @@
+# Reusable: OpenTofu / Terraform state-unit CI
+#
+# Runs the shared OpenTofu, Terraform, security, docs, markdown, and workflow
+# security checks for state-unit repositories.
+name: _state-unit-ci
+
+on:
+  workflow_call:
+    inputs:
+      working_directories:
+        description: JSON array of directories to init/validate/lint (fmt runs once, recursively, from the root)
+        type: string
+        required: false
+        default: '["."]'
+      engines:
+        description: >-
+          JSON array of engines ("tofu" and/or "terraform"). Each selected
+          engine gets its format, init, validate, and optional test checks.
+        type: string
+        required: false
+        default: '["tofu", "terraform"]'
+      test:
+        description: >-
+          Run engine tests (`tofu test` / `terraform test`) in each working
+          directory after validate.
+        type: boolean
+        required: false
+        default: true
+      security_scan:
+        description: >-
+          Add the `Security scan` job: trivy config scan and checkov over
+          the caller repo root, honouring a caller trivy.yaml / .checkov.yaml
+          when present.
+        type: boolean
+        required: false
+        default: true
+      docs_check:
+        description: >-
+          Add the `terraform-docs` job; the caller's `.terraform-docs.yml`
+          must define `output.file` and `output.mode`.
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  tofu:
+    name: OpenTofu
+    if: ${{ contains(fromJSON(inputs.engines), 'tofu') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 5 || 30 }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout caller repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Sparse-checkout the shared tflint config from this repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          repository: JacobPEvans/.github
+          ref: ${{ job.workflow_sha }}
+          path: .gh-shared
+          sparse-checkout: precommit/configs/tflint.hcl
+          sparse-checkout-cone-mode: false
+
+      - name: Setup OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2
+        with:
+          # The wrapper is a Node-based shim around the real `tofu` binary
+          # that exists only to expose stdout/stderr/exitcode as step
+          # outputs — nothing below reads those. On a self-hosted runner
+          # whose `node` on PATH predates ESM auto-detection (< v22.7),
+          # the wrapper's bundled ESM script fails immediately with
+          # "SyntaxError: Cannot use import statement outside a module",
+          # taking `tofu fmt`/`init`/`validate` down with it even though
+          # the real binary works fine. Skip the shim; it isn't consumed.
+          tofu_wrapper: false
+
+      - name: OpenTofu Format
+        run: tofu fmt -check -recursive
+
+      - name: OpenTofu Init + Validate
+        env:
+          DIRS: ${{ inputs.working_directories }}
+        run: |
+          for dir in $(jq -r '.[]' <<<"$DIRS"); do
+            echo "::group::$dir"
+            (cd "$dir" && tofu init -backend=false -input=false && tofu validate -no-color)
+            echo "::endgroup::"
+          done
+
+      - name: OpenTofu Test
+        if: ${{ inputs.test }}
+        env:
+          DIRS: ${{ inputs.working_directories }}
+        run: |
+          for dir in $(jq -r '.[]' <<<"$DIRS"); do
+            echo "::group::$dir"
+            (cd "$dir" && tofu test)
+            echo "::endgroup::"
+          done
+
+      - name: Setup tflint
+        uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6
+        with:
+          # Pinned: an unpinned tflint release once turned every PR red with
+          # no change to any repo.
+          # renovate: datasource=github-releases depName=terraform-linters/tflint
+          tflint_version: v0.66.0
+
+      - name: tflint
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DIRS: ${{ inputs.working_directories }}
+        run: |
+          config="$GITHUB_WORKSPACE/.tflint.hcl"
+          [ -f "$config" ] || config="$GITHUB_WORKSPACE/.gh-shared/precommit/configs/tflint.hcl"
+          for dir in $(jq -r '.[]' <<<"$DIRS"); do
+            echo "::group::$dir"
+            (cd "$dir" && tflint --config "$config" --init && tflint --config "$config" -f compact)
+            echo "::endgroup::"
+          done
+
+  terraform:
+    name: Terraform
+    if: ${{ contains(fromJSON(inputs.engines), 'terraform') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 5 || 30 }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout caller repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          # Same wrapper rationale as the OpenTofu job above: nothing reads
+          # the stdout/stderr/exitcode step outputs, and the Node shim fails
+          # on self-hosted runners whose `node` on PATH predates ESM
+          # auto-detection.
+          terraform_wrapper: false
+          # renovate: datasource=github-releases depName=hashicorp/terraform
+          terraform_version: v1.17.3
+
+      - name: Terraform Format
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init + Validate
+        env:
+          DIRS: ${{ inputs.working_directories }}
+        run: |
+          for dir in $(jq -r '.[]' <<<"$DIRS"); do
+            echo "::group::$dir"
+            (cd "$dir" && terraform init -backend=false -input=false && terraform validate -no-color)
+            echo "::endgroup::"
+          done
+
+      - name: Terraform Test
+        if: ${{ inputs.test }}
+        env:
+          DIRS: ${{ inputs.working_directories }}
+        run: |
+          for dir in $(jq -r '.[]' <<<"$DIRS"); do
+            echo "::group::$dir"
+            (cd "$dir" && terraform test)
+            echo "::endgroup::"
+          done
+
+  security:
+    name: Security scan
+    if: ${{ inputs.security_scan }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 5 || 30 }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout caller repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Trivy config scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: config
+          scan-ref: .
+          # Fail on any finding, at every severity.
+          severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
+          exit-code: '1'
+          trivy-config: ${{ hashFiles('trivy.yaml') != '' && 'trivy.yaml' || '' }}
+
+      - name: Checkov
+        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12.3150.0
+        with:
+          framework: terraform
+          directory: .
+          soft_fail: false
+          config_file: ${{ hashFiles('.checkov.yaml') != '' && '.checkov.yaml' || '' }}
+          # Internal module sources float on major tags vN by policy; tflint terraform_module_pinned_source enforces a non-branch ref.
+          skip_check: CKV_TF_1,CKV_TF_2
+
+      - name: Setup tflint
+        uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6
+        with:
+          # renovate: datasource=github-releases depName=terraform-linters/tflint
+          tflint_version: v0.66.0
+
+      # Replaces the skipped checkov checks whatever the caller's tflint input or .tflint.hcl:
+      # a git module source needs a ref that is not a default branch.
+      - name: Module sources pin a non-branch ref
+        run: |
+          : > "$RUNNER_TEMP/pinned-source.tflint.hcl"
+          tflint --recursive --config "$RUNNER_TEMP/pinned-source.tflint.hcl" --only terraform_module_pinned_source -f compact
+
+  docs:
+    name: terraform-docs
+    if: ${{ inputs.docs_check }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 5 || 30 }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout caller repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # A pinned terraform-docs release checks the caller's generated docs
+      # against its .terraform-docs.yml; its table output passes markdownlint.
+      - name: Install terraform-docs
+        env:
+          # renovate: datasource=github-releases depName=terraform-docs/terraform-docs
+          TERRAFORM_DOCS_VERSION: v0.22.0
+          TERRAFORM_DOCS_SHA256_AMD64: 8ec66616777c66f3e622af4f2853e8ae399f38908ad4b262c9c526dd42501369
+          TERRAFORM_DOCS_SHA256_ARM64: 4feccd471e0595546271bde7aabd275a5c1a5b055d6cd89c2678b38ced1376f6
+        run: |
+          case "$RUNNER_ARCH" in
+            X64) arch=amd64 sha="$TERRAFORM_DOCS_SHA256_AMD64" ;;
+            ARM64) arch=arm64 sha="$TERRAFORM_DOCS_SHA256_ARM64" ;;
+            *) echo "::error::unsupported runner architecture $RUNNER_ARCH"; exit 1 ;;
+          esac
+          archive="terraform-docs-${TERRAFORM_DOCS_VERSION}-linux-$arch.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/terraform-docs/terraform-docs/releases/download/${TERRAFORM_DOCS_VERSION}/$archive"
+          echo "$sha  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" terraform-docs
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: terraform-docs check
+        run: terraform-docs --output-check .
+
+  markdownlint:
+    name: Markdown lint
+    permissions:
+      contents: read
+    uses: JacobPEvans/.github/.github/workflows/_markdown-lint.yml@v1
+
+  zizmor:
+    name: Workflow security
+    permissions:
+      contents: read
+    uses: JacobPEvans/.github/.github/workflows/_zizmor.yml@v1
+
+  merge-gate:
+    name: Merge Gate
+    needs:
+      - tofu
+      - terraform
+      - security
+      - docs
+      - markdownlint
+      - zizmor
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Fail when a required check fails or is cancelled
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: exit 1
