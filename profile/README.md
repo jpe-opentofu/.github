@@ -4,6 +4,8 @@ Reusable OpenTofu and Terraform modules, plus OpenTofu stacks.
 
 Documentation: [docs.jacobpevans.com](https://docs.jacobpevans.com).
 
+<!-- org-index:start -->
+
 ## Repositories
 
 ### Modules
@@ -56,3 +58,5 @@ Documentation: [docs.jacobpevans.com](https://docs.jacobpevans.com).
   https://github.com/jpe-opentofu/tofu-aws-static-website
 [tofu-static-website]:
   https://github.com/jpe-opentofu/tofu-static-website
+
+<!-- org-index:end -->
