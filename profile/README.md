@@ -8,13 +8,6 @@ Documentation: [docs.jacobpevans.com](https://docs.jacobpevans.com).
 
 ## Repositories
 
-### Other
-
-- [tf-homelab-apps](https://github.com/jpe-opentofu/tf-homelab-apps): OpenTofu root for homelab application guests and their per-guest settings (topics:
-  homelab, opentofu, self-hosted, terrakube)
-- [tf-smarthome](https://github.com/jpe-opentofu/tf-smarthome): OpenTofu root for the home-automation guests and their per-guest settings (topics: homelab,
-  opentofu, smart-home, terrakube)
-
 ### cloud
 
 - [tf-aws-infra](https://github.com/jpe-opentofu/tf-aws-infra): OpenTofu AWS support resources (S3, Route 53, IAM) (topics: homelab, opentofu, terrakube)
@@ -37,6 +30,8 @@ Documentation: [docs.jacobpevans.com](https://docs.jacobpevans.com).
 
 ### homelab
 
+- [tf-homelab-apps](https://github.com/jpe-opentofu/tf-homelab-apps): OpenTofu root for homelab application guests and their per-guest settings (topics:
+  homelab, opentofu, self-hosted, terrakube)
 - [tf-proxmox-ai](https://github.com/jpe-opentofu/tf-proxmox-ai): OpenTofu state unit for a group of Proxmox guests (topics: homelab, opentofu, proxmox,
   terrakube)
 - [tf-proxmox-infrastructure](https://github.com/jpe-opentofu/tf-proxmox-infrastructure): OpenTofu state unit for a group of Proxmox guests (topics: homelab,
@@ -49,6 +44,8 @@ Documentation: [docs.jacobpevans.com](https://docs.jacobpevans.com).
   (topics: homelab, opentofu, proxmox, terrakube)
 - [tf-servarr](https://github.com/jpe-opentofu/tf-servarr): OpenTofu configuration for the servarr apps (devopsarr providers) (topics: homelab, opentofu,
   terrakube)
+- [tf-smarthome](https://github.com/jpe-opentofu/tf-smarthome): OpenTofu root for the home-automation guests and their per-guest settings (topics: homelab,
+  opentofu, smart-home, terrakube)
 
 ### profile
 
