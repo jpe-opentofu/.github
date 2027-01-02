@@ -37,8 +37,8 @@ changes, CI, releases, and shared-code sourcing.
   Declare `required_version` constraints that cover every syntax feature in use.
 - Use portable `.tf` configuration and `.tftest.hcl` tests. Do not use
   OpenTofu-only syntax, `.tofu` files, or `.tofutest.hcl` tests.
-- Engine versions and related CI inputs are owned by `_state-unit-ci.yml`. State
-  units must not maintain competing engine pins in caller workflows.
+- Engine versions and related CI inputs are owned by the shared gate
+  `JacobPEvans/.github/.github/workflows/_ci-gate.yml`. State units must not maintain competing engine pins in caller workflows.
 
 ## Testing across both engines
 
@@ -66,8 +66,8 @@ changes, CI, releases, and shared-code sourcing.
 
 ## CI
 
-Every state unit uses a thin caller for `_state-unit-ci.yml`. Keep workflow
-inputs and their definitions in that file. CI must not run a credentialed plan
+Every state unit uses a thin caller for the shared gate with `profile: tofu`.
+Keep workflow inputs and their definitions in that file. CI must not run a credentialed plan
 or apply. Plans and applies run in Terrakube and require its approval.
 
 ## Releases

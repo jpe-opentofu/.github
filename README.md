@@ -6,16 +6,12 @@ See [STANDARD.md](STANDARD.md) for state-unit and shared-code requirements.
 
 ## State-unit CI
 
-State-unit repositories call the shared workflow:
+State-unit repositories call the shared gate with the `tofu` profile:
 
 ```yaml
 jobs:
   gate:
-    uses: jpe-opentofu/.github/.github/workflows/_state-unit-ci.yml@main
+    uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
+    with:
+      profile: tofu
 ```
-
-- `working_directories` (string JSON list, default `["."]`): directories to initialize, validate, and lint.
-- `engines` (string JSON list, default `["tofu", "terraform"]`): engines whose checks run.
-- `test` (boolean, default `true`): run the engine test command in each working directory.
-- `security_scan` (boolean, default `true`): run Trivy and Checkov scans.
-- `docs_check` (boolean, default `true`): check generated Terraform documentation.
